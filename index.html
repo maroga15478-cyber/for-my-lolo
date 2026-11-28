@@ -5,129 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إلى لولي ❤️</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #3b1328, #14060e);
+      background: radial-gradient(circle at top, #4a1532 0%, #1b0813 60%, #0d0309 100%);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow: hidden;
+      position: relative;
     }
-    .box {
-      width: 100%;
-      max-width: 420px;
-      background: rgba(36, 12, 25, 0.92);
-      border: 1px solid rgba(255, 120, 175, 0.3);
-      border-radius: 22px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    }
-    h1 { color: #ff7ab8; font-size: 2.1rem; margin-bottom: 10px; }
-    p.sub { color: #ebd0dd; margin-bottom: 20px; line-height: 1.6; }
-    input {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 130, 180, 0.4);
-      background: #12040b;
-      color: #fff;
-      font-size: 1rem;
-      text-align: center;
-      margin-bottom: 14px;
-      outline: none;
-    }
-    button.main-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ff5ca8, #ff88b8);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .err { color: #ff859b; margin-top: 10px; min-height: 20px; font-size: 0.92rem; }
-    #letter { display: none; }
-    .msg { color: #f8dfeb; line-height: 1.8; margin: 14px 0 20px; }
-    .days {
-      background: rgba(255, 105, 180, 0.14);
-      border: 1px solid rgba(255, 130, 180, 0.3);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 20px;
-    }
-    .days strong { display: block; font-size: 1.5rem; color: #ff7eb9; margin-top: 4px; }
-    .heart {
-      border: none;
-      border-radius: 999px;
-      padding: 16px 26px;
-      background: linear-gradient(135deg, #ff4d94, #ff85b3);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .count { margin-top: 10px; color: #ffaad2; min-height: 20px; }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <div id="lock">
-      <h1>لولي</h1>
-      <p class="sub">الصفحة دي مخصوص علشانك.. اكتبي كلمة السر لفتحها</p>
-      <input id="pass" type="text" placeholder="اكتبي كلمة السر هنا..." autocomplete="off" />
-      <button class="main-btn" id="openBtn" type="button">فتح الرسالة ✨</button>
-      <div class="err" id="err"></div>
-    </div>
 
-    <div id="letter">
-      <div style="font-size: 2.3rem;">🧑‍🤝‍🧑❤️</div>
-      <h2 style="color: #ff85bf; margin-top: 8px;">إلى لولي ❤️</h2>
-      <p class="msg">كل يوم وأنتِ منورة حياتي وقلبي، وبتمنى نفضل سوا دايماً.</p>
-      <div class="days">
-        <span>المدة معاً</span>
-        <strong>25 يوم</strong>
-      </div>
-      <button class="heart" id="loveBtn" type="button">❤️ I love you</button>
-      <div class="count" id="count"></div>
-    </div>
-  </div>
+    /* خلفية القلوب والنجوم المتحركة */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-  <script>
-    const passInput = document.getElementById("pass");
-    const openBtn = document.getElementById("openBtn");
-    const err = document.getElementById("err");
-    const lock = document.getElementById("lock");
-    const letter = document.getElementById("letter");
-    const loveBtn = document.getElementById("loveBtn");
-    const count = document.getElementById("count");
+    .particle {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      user-select: none;
+    }
 
-    function unlock() {
-      const val = passInput.value.trim().toLowerCase().replace(/\s+/g, " ");
-      if (val === "i love you") {
-        err.textContent = "";
-        lock.style.display = "none";
-        letter.style.display = "block";
-      } else {
-        err.textContent = "كلمة السر غلط، جرّبي تاني ❤️";
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.15);
+        opacity: 0;
       }
     }
 
-    openBtn.addEventListener("click", unlock);
-    passInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") unlock();
-    });
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(38, 12, 27, 0.86);
+      border: 1px solid rgba(255, 130, 185, 0.32);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(255, 92, 168, 0.14);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
 
-    let clicks = 0;
-    loveBtn.addEventListener("click", function () {
-      clicks++;
-      count.textContent = "بحبك يا لولي ❤️ (" + clicks + ")";
-    });
-  </script>
-</body>
-</html>
-
+    .badge {
+      display: inline-block;
+      background: rgba(255, 115, 175, 0.16);
+      border: 1px solid rgba(255, 14
