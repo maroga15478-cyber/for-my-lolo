@@ -1,338 +1,133 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إلى لولي ❤️</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Cairo', sans-serif;
-    background: radial-gradient(circle at top, #3a1228 0%, #170812 55%, #0c0409 100%);
-    color: #fff;
-    min-height: 100vh;
-    overflow-x: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-  }
-
-  .bg-hearts {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
-  }
-  .bg-heart {
-    position: absolute;
-    bottom: -40px;
-    color: rgba(255, 105, 165, 0.18);
-    animation: floatUp linear infinite;
-  }
-  @keyframes floatUp {
-    0% { transform: translateY(0) scale(0.8); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
-  }
-
-  #lock-screen {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 400px;
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 150, 200, 0.25);
-    border-radius: 26px;
-    padding: 36px 26px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-  }
-  .name-title {
-    font-size: 2.8rem;
-    font-weight: 900;
-    background: linear-gradient(135deg, #ff9ecb, #c97bff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 8px;
-  }
-  .subtitle {
-    color: #e6c6d6;
-    font-size: 0.95rem;
-    margin-bottom: 24px;
-  }
-  input[type="password"] {
-    width: 100%;
-    padding: 14px 18px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 150, 200, 0.35);
-    background: rgba(0, 0, 0, 0.35);
-    color: #fff;
-    font-size: 1.05rem;
-    text-align: center;
-    outline: none;
-    margin-bottom: 14px;
-    font-family: inherit;
-  }
-  input[type="password"]:focus {
-    border-color: #ff7eb9;
-    box-shadow: 0 0 15px rgba(255, 126, 185, 0.35);
-  }
-  .btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #ff5e9c, #8e3b8e);
-    color: #fff;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 94, 156, 0.45);
-  }
-  .error-msg {
-    color: #ff85a2;
-    font-size: 0.88rem;
-    margin-top: 10px;
-    min-height: 20px;
-  }
-
-  #main-content {
-    display: none;
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 460px;
-    animation: fadeIn 0.9s ease forwards;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .card {
-    background: rgba(25, 10, 20, 0.72);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 150, 200, 0.22);
-    border-radius: 26px;
-    padding: 28px 22px;
-    margin-bottom: 18px;
-    text-align: center;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-  }
-  .letter-text {
-    font-size: 1.08rem;
-    line-height: 1.9;
-    color: #f8e8f0;
-    margin-top: 12px;
-  }
-  .highlight {
-    color: #ff9ecb;
-    font-weight: 700;
-  }
-
-  .counter-title {
-    font-size: 0.95rem;
-    color: #e6c6d6;
-    margin-bottom: 14px;
-  }
-  .timer-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-  .time-box {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 150, 200, 0.2);
-    border-radius: 14px;
-    padding: 12px 6px;
-  }
-  .time-num {
-    font-size: 1.4rem;
-    font-weight: 900;
-    color: #ff8ec7;
-  }
-  .time-label {
-    font-size: 0.75rem;
-    color: #d8b4c8;
-  }
-
-  .couples-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 10px;
-  }
-  .couple-art {
-    background: linear-gradient(180deg, #2d1126 0%, #150712 100%);
-    border: 1px solid rgba(255, 150, 200, 0.25);
-    border-radius: 18px;
-    padding: 12px 8px 6px;
-    overflow: hidden;
-  }
-  .couple-caption {
-    font-size: 0.8rem;
-    color: #f3c6dc;
-    margin-top: 6px;
-    padding-bottom: 6px;
-  }
-
-  .big-heart-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 0 6px;
-  }
-  .heart-container {
-    position: relative;
-    width: 170px;
-    height: 155px;
-    cursor: pointer;
-    animation: pulse 1.6s infinite ease-in-out;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
-  .heart-text {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #fff;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.45);
-    padding-bottom: 14px;
-  }
-
-  #secret-note {
-    display: none;
-    margin-top: 14px;
-    padding: 14px;
-    background: rgba(255, 126, 185, 0.12);
-    border-radius: 14px;
-    color: #ffd6e8;
-    font-size: 0.96rem;
-    line-height: 1.7;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى لولي ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3b1328, #14060e);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(36, 12, 25, 0.92);
+      border: 1px solid rgba(255, 120, 175, 0.3);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    h1 { color: #ff7ab8; font-size: 2.1rem; margin-bottom: 10px; }
+    p.sub { color: #ebd0dd; margin-bottom: 20px; line-height: 1.6; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 130, 180, 0.4);
+      background: #12040b;
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    button.main-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff5ca8, #ff88b8);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .err { color: #ff859b; margin-top: 10px; min-height: 20px; font-size: 0.92rem; }
+    #letter { display: none; }
+    .msg { color: #f8dfeb; line-height: 1.8; margin: 14px 0 20px; }
+    .days {
+      background: rgba(255, 105, 180, 0.14);
+      border: 1px solid rgba(255, 130, 180, 0.3);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .days strong { display: block; font-size: 1.5rem; color: #ff7eb9; margin-top: 4px; }
+    .heart {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 26px;
+      background: linear-gradient(135deg, #ff4d94, #ff85b3);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .count { margin-top: 10px; color: #ffaad2; min-height: 20px; }
+  </style>
 </head>
 <body>
+  <div class="box">
+    <div id="lock">
+      <h1>لولي</h1>
+      <p class="sub">الصفحة دي مخصوص علشانك.. اكتبي كلمة السر لفتحها</p>
+      <input id="pass" type="text" placeholder="اكتبي كلمة السر هنا..." autocomplete="off" />
+      <button class="main-btn" id="openBtn" type="button">فتح الرسالة ✨</button>
+      <div class="err" id="err"></div>
+    </div>
 
-<div class="bg-hearts" id="bgHearts"></div>
-
-<div id="lock-screen">
-  <div class="name-title">لولي</div>
-  <p class="subtitle">هذه الصفحة مصنوعة خصيصاً لكِ.. اكتبي كلمة السر لفتحها</p>
-  <input type="password" id="passInput" placeholder="اكتبي كلمة السر هنا..." onkeypress="if(event.key==='Enter') unlock()">
-  <button class="btn" onclick="unlock()">فتح الرسالة ✨</button>
-  <div class="error-msg" id="errorMsg"></div>
-</div>
-
-<div id="main-content">
-  <div class="card">
-    <div class="name-title">لولي</div>
-    <p class="letter-text">
-      "إلى الشخص الذي غيّر حياتي للأجمل..<br>
-      يا <span class="highlight">لولي</span>، يمكن عدّى <span class="highlight">٢٥ يوم</span> بس من أول ما بدأنا نتكلم، لكن في الأيام القليلة دي بقيتي أجمل حاجة بتحصل في يومي كله.<br>
-      وجودك وكلامك خلّوا لكل لحظة طعم مختلف، وخلّوني أستنى كل رسالة منك بلهفة.<br>
-      هذا الموقع الصغير هو محاولة بسيطة لأقول لكِ:<br>
-      <span class="highlight">كل يوم وأنتِ معي، ووجودك نعمة.</span>"
-    </p>
-    <button class="btn" style="margin-top:18px;" onclick="toggleSecret()">افتحي الرسالة السرية 💌</button>
-    <div id="secret-note">
-      أنتِ أجمل صدفة حصلت لي، وكل يوم بيعدّي بيزيد حبي ليكي أكتر من اللي قبله ❤️
+    <div id="letter">
+      <div style="font-size: 2.3rem;">🧑‍🤝‍🧑❤️</div>
+      <h2 style="color: #ff85bf; margin-top: 8px;">إلى لولي ❤️</h2>
+      <p class="msg">كل يوم وأنتِ منورة حياتي وقلبي، وبتمنى نفضل سوا دايماً.</p>
+      <div class="days">
+        <span>المدة معاً</span>
+        <strong>25 يوم</strong>
+      </div>
+      <button class="heart" id="loveBtn" type="button">❤️ I love you</button>
+      <div class="count" id="count"></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="counter-title">منذ أن بدأنا نتكلم معاً ❤️</div>
-    <div class="timer-grid">
-      <div class="time-box">
-        <div class="time-num" id="days">25</div>
-        <div class="time-label">يوم</div>
-      </div>
-      <div class="time-box">
-        <div class="time-num" id="hours">00</div>
-        <div class="time-label">ساعة</div>
-      </div>
-      <div class="time-box">
-        <div class="time-num" id="minutes">00</div>
-        <div class="time-label">دقيقة</div>
-      </div>
-      <div class="time-box">
-        <div class="time-num" id="seconds">00</div>
-        <div class="time-label">ثانية</div>
-      </div>
-    </div>
-  </div>
+  <script>
+    const passInput = document.getElementById("pass");
+    const openBtn = document.getElementById("openBtn");
+    const err = document.getElementById("err");
+    const lock = document.getElementById("lock");
+    const letter = document.getElementById("letter");
+    const loveBtn = document.getElementById("loveBtn");
+    const count = document.getElementById("count");
 
-  <div class="card">
-    <div class="counter-title">أجمل لحظاتنا معاً ✨</div>
-    <div class="couples-grid">
-      <div class="couple-art">
-        <svg viewBox="0 0 160 130" width="100%" height="115">
-          <circle cx="80" cy="48" r="34" fill="rgba(255,158,203,0.22)"/>
-          <circle cx="62" cy="52" r="13" fill="#ff9ecb"/>
-          <path d="M44 115 C44 82, 80 82, 80 115 Z" fill="#ff7eb9"/>
-          <circle cx="98" cy="56" r="12" fill="#d98bff"/>
-          <path d="M80 115 C80 86, 116 86, 116 115 Z" fill="#b86bff"/>
-          <path d="M80 28 C76 22, 68 25, 72 32 L80 40 L88 32 C92 25, 84 22, 80 28 Z" fill="#ff4d8d"/>
-        </svg>
-        <div class="couple-caption">معاً تحت القمر</div>
-      </div>
-      <div class="couple-art">
-        <svg viewBox="0 0 160 130" width="100%" height="115">
-          <circle cx="80" cy="48" r="34" fill="rgba(201,123,255,0.22)"/>
-          <circle cx="65" cy="54" r="13" fill="#ffb3d9"/>
-          <path d="M47 115 C47 84, 83 84, 83 115 Z" fill="#ff66a3"/>
-          <circle cx="95" cy="54" r="13" fill="#e0aaff"/>
-          <path d="M77 115 C77 84, 113 84, 113 115 Z" fill="#9d4edd"/>
-          <path d="M72 88 Q80 96 88 88" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="couple-caption">يداً بيد دائماً</div>
-      </div>
-    </div>
-  </div>
+    function unlock() {
+      const val = passInput.value.trim().toLowerCase().replace(/\s+/g, " ");
+      if (val === "i love you") {
+        err.textContent = "";
+        lock.style.display = "none";
+        letter.style.display = "block";
+      } else {
+        err.textContent = "كلمة السر غلط، جرّبي تاني ❤️";
+      }
+    }
 
-  <div class="card">
-    <div class="big-heart-wrap">
-      <div class="heart-container" onclick="burstHearts()">
-        <svg viewBox="0 0 200 180" width="100%" height="100%">
-          <defs>
-            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ff4d8d"/>
-              <stop offset="100%" stop-color="#9b287b"/>
-            </linearGradient>
-          </defs>
-          <path d="M100 165 C100 165 20 112 20 58 C20 30 42 12 66 12 C83 12 95 22 100 32 C105 22 117 12 134 12 C158 12 180 30 180 58 C180 112 100 165 100 165 Z" fill="url(#heartGrad)"/>
-        </svg>
-        <div class="heart-text">I love you</div>
-      </div>
-      <div style="font-size:0.82rem; color:#d8b4c8; margin-top:4px;">اضغطي على القلب ❤️</div>
-    </div>
-  </div>
-</div>
+    openBtn.addEventListener("click", unlock);
+    passInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") unlock();
+    });
 
-<script>
-  const bg = document.getElementById('bgHearts');
-  for (let i = 0; i < 18; i++) {
-    const h = document.createElement('div');
-    h.className = 'bg-heart';
-    h.innerHTML = '♥';
-    h.style.left = Math.random() * 100 + '%';
-    h.style.fontSize = (14 + Math.random() * 20) + 'px';
-    h.style.animationDuration = (6 + Math.random() * 8)
+    let clicks = 0;
+    loveBtn.addEventListener("click", function () {
+      clicks++;
+      count.textContent = "بحبك يا لولي ❤️ (" + clicks + ")";
+    });
+  </script>
+</body>
+</html>
+
