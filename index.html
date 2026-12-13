@@ -1,65 +1,439 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إلى لولي ❤️</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Lolo ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-burgundy: #3b0910;
+            --paper-cream: #f6eedc;
+            --text-brown: #4a2e1b;
+            --gold-accent: #d4af37;
+        }
 
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #4d1434 0%, #1c0714 58%, #0c0208 100%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
-      position: relative;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
 
-    .bg-hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+        body {
+            background: radial-gradient(circle at center, #520d17 0%, var(--bg-burgundy) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            color: var(--paper-cream);
+            position: relative;
+        }
 
-    .floating-item {
-      position: absolute;
-      bottom: -40px;
-      animation: riseUp linear infinite;
-      opacity: 0.75;
-      user-select: none;
-    }
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff88, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffd70088, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #ffffff66, rgba(0,0,0,0));
+            background-size: 150px 150px;
+            animation: snow 10s linear infinite;
+        }
 
-    @keyframes riseUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.85;
-      }
-      85% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateY(-112vh) translateX(22px) rotate(360deg) scale(1.15);
-        opacity: 0;
-      }
-    }
+        @keyframes snow {
+            0% { background-position: 0 0; }
+            100% { background-position: 150px 300px; }
+        }
 
-    .card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 440px;
-      
+        #lock-screen {
+            z-index: 10;
+            text-align: center;
+            background: rgba(30, 4, 8, 0.78);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.65);
+            width: 90%;
+            max-width: 360px;
+        }
+
+        #lock-screen h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 28px;
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+        }
+
+        #lock-screen p {
+            font-size: 14px;
+            margin-bottom: 20px;
+            opacity: 0.92;
+        }
+
+        #pass-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--gold-accent);
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            text-align: center;
+            font-size: 17px;
+            outline: none;
+            margin-bottom: 15px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        #unlock-btn {
+            background: linear-gradient(45deg, #b8860b, #d4af37);
+            color: #2b050a;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        #unlock-btn:active { transform: scale(0.96); }
+
+        #error-msg {
+            color: #ff7b7b;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #main-content {
+            display: none;
+            z-index: 5;
+            width: 100%;
+            max-width: 420px;
+            padding: 20px 15px;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lace-card {
+            background-color: var(--paper-cream);
+            color: var(--text-brown);
+            padding: 35px 25px;
+            border-radius: 12px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            border: 10px solid transparent;
+            background-image: 
+                linear-gradient(var(--paper-cream), var(--paper-cream)),
+                radial-gradient(circle, #e8dcc4 45%, transparent 50%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-size: 100% 100%, 16px 16px;
+            margin-bottom: 25px;
+        }
+
+        .lace-card::before {
+            content: "🌿🍒";
+            position: absolute;
+            top: -18px;
+            left: -12px;
+            font-size: 32px;
+            transform: rotate(-25deg);
+        }
+
+        .lace-card::after {
+            content: "✨❤️";
+            position: absolute;
+            bottom: -15px;
+            right: -12px;
+            font-size: 32px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 30px;
+            color: #7a1c24;
+            margin-bottom: 18px;
+        }
+
+        .message-text {
+            font-size: 15.5px;
+            line-height: 1.9;
+            font-weight: 600;
+        }
+
+        .message-text p {
+            margin-bottom: 14px;
+        }
+
+        .memories-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid var(--gold-accent);
+            color: var(--paper-cream);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .memories-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.03);
+        }
+
+        #gallery-section {
+            display: none;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .gallery-title {
+            font-size: 26px;
+            color: var(--paper-cream);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .photo-stack {
+            position: relative;
+            width: 285px;
+            height: 365px;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            touch-action: pan-y;
+        }
+
+        .photo-card {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+            border: 4px solid var(--paper-cream);
+            transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.45s;
+            background: #222;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-counter {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .tap-hint {
+            font-size: 13px;
+            opacity: 0.75;
+            margin-bottom: 15px;
+        }
+
+        .wax-seal {
+            width: 55px;
+            height: 55px;
+            background: radial-gradient(circle at 30% 30%, #9e1b24, #590a10);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px dashed #7a1118;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+            cursor: pointer;
+            font-size: 20px;
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles"></div>
+
+    <!-- شاشة كلمة السر -->
+    <div id="lock-screen">
+        <h2>my fav person</h2>
+        <p>اكتبي كلمة السر عشان تفتحي الرسالة ❤️</p>
+        <input type="password" id="pass-input" placeholder="كلمة السر...">
+        <button id="unlock-btn" onclick="checkPassword()">افتحي المفاجأة ✨</button>
+        <div id="error-msg">كلمة السر غلط، ركزي يا لولو ❤️</div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content">
+        
+        <!-- الرسالة -->
+        <div id="letter-section" style="display: flex; flex-direction: column; align-items: center;">
+            <div class="lace-card">
+                <div class="card-title">my fav person</div>
+                <div class="message-text">
+                    <p>يا لولو، وجودك في حياتي لوحده بيخلي لكل تفصيلة بسيطة طعم تاني، وبيخلّي أي زحمة أو تعب يروح بمجرد ما أتكلم معاكي أو أشوف ضحكتك. ❤️</p>
+                    <p>بحب إيدينا لما بتفضل ماسكة في بعض مهما الدنيا لفت، وبحب إنك الشخص اللي برجعله وأنا مطمن ومبسوط إنك جنبي.</p>
+                    <p>ربنا يخليكي ليا دايمًا، ونفضل نعمل ذكريات حلوة سوا وتضحكي من قلبك على طول. بحبك أوي يا أحلى حاجة حصلتلي. ❤️</p>
+                </div>
+            </div>
+
+            <button class="memories-btn" onclick="openGallery()">
+                <span>✽ Our memories →</span>
+            </button>
+        </div>
+
+        <!-- ألبوم الصور -->
+        <div id="gallery-section">
+            <div class="gallery-title">ذكرياتنا سوا</div>
+            
+            <div class="photo-stack" id="photo-stack" onclick="nextPhoto()"></div>
+
+            <div class="photo-counter" id="counter">1 / 10</div>
+            <div class="tap-hint">tap or swipe ❤️</div>
+            
+            <div class="wax-seal" onclick="backToLetter()" title="رجوع للرسالة">💌</div>
+        </div>
+
+    </div>
+
+    <!-- أغنية awedak -->
+    <audio id="bg-music" loop>
+        <source src="awedak.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const SECRET_PASSWORD = "I love lolo";
+
+        // 10 صور جاهزين بالترتيب
+        const photos = [
+            "photo1.jpg",
+            "photo2.jpg",
+            "photo3.jpg",
+            "photo4.jpg",
+            "photo5.jpg",
+            "photo6.jpg",
+            "photo7.jpg",
+            "photo8.jpg",
+            "photo9.jpg",
+            "photo10.jpg"
+        ];
+
+        let currentIndex = 0;
+
+        function checkPassword() {
+            const input = document.getElementById('pass-input').value.trim();
+            if (input === SECRET_PASSWORD) {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+
+                const music = document.getElementById('bg-music');
+                music.play().catch(() => {});
+
+                renderPhotos();
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        document.getElementById('pass-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        function renderPhotos() {
+            const stack = document.getElementById('photo-stack');
+            stack.innerHTML = '';
+            photos.forEach((src, index) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card';
+                card.style.zIndex = photos.length - index;
+                const rotate = index === 0 ? 0 : (index % 2 === 0 ? 4 : -4);
+                card.style.transform = `rotate(${rotate}deg)`;
+                card.innerHTML = `<img src="${src}" alt="Memory ${index + 1}">`;
+                stack.appendChild(card);
+            });
+            updateCounter();
+        }
+
+        function nextPhoto() {
+            const cards = document.querySelectorAll('.photo-card');
+            if (cards.length === 0) return;
+
+            const topCard = cards[currentIndex];
+            topCard.style.transform = 'translateX(120%) rotate(15deg)';
+            topCard.style.opacity = '0';
+
+            currentIndex = (currentIndex + 1) % photos.length;
+
+            if (currentIndex === 0) {
+                setTimeout(() => {
+                    cards.forEach((card, idx) => {
+                        card.style.transition = 'none';
+                        const rotate = idx === 0 ? 0 : (idx % 2 === 0 ? 4 : -4);
+                        card.style.transform = `rotate(${rotate}deg)`;
+                        card.style.opacity = '1';
+                        setTimeout(() => {
+                            card.style.transition = 'transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.45s';
+                        }, 50);
+                    });
+                }, 400);
+            } else {
+                cards[currentIndex].style.transform = 'rotate(0deg)';
+            }
+            updateCounter();
+        }
+
+        // دعم السحب باللمس (Swipe) على الموبايل
+        let touchStartX = 0;
+        const stackEl = document.getElementById('photo-stack');
+        stackEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        stackEl.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (Math.abs(touchEndX - touchStartX) > 30) {
+                nextPhoto();
+            }
+        }, { passive: true });
+
+        function updateCounter() {
+            document.getElementById('counter').innerText = `${currentIndex + 1} / ${photos.length}`;
+        }
+
+        function openGallery() {
+            document.getElementById('letter-section').style.display = 'none';
+            document.getElementById('gallery-section').style.display = 'block';
+        }
+
+        function backToLetter() {
+            document.getElementById('gallery-section').style.display = 'none';
+            document.getElementById('letter-section').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
