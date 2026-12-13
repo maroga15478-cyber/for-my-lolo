@@ -272,6 +272,105 @@
             cursor: pointer;
             font-size: 20px;
             color: #d4af37;
+            transition: transform 0.2s;
+        }
+
+        .wax-seal:active { transform: scale(0.94); }
+
+        /* شاشة القلب الأبيض عند الضغط على الرسالة */
+        #love-heart-section {
+            display: none;
+            width: 100%;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .white-heart-shape {
+            position: relative;
+            width: 190px;
+            height: 170px;
+            margin: 30px auto 35px;
+            background: #ffffff;
+            transform: rotate(-45deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 255, 255, 0.25);
+            animation: pulseHeart 2s ease-in-out infinite;
+        }
+
+        .white-heart-shape::before,
+        .white-heart-shape::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 170px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+
+        .white-heart-shape::before {
+            top: -95px;
+            left: 0;
+        }
+
+        .white-heart-shape::after {
+            top: 0;
+            left: 95px;
+        }
+
+        .heart-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-38%, -38%) rotate(45deg);
+            z-index: 5;
+            width: 195px;
+            color: #6b0f18;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .heart-love-word {
+            font-size: 27px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+
+        .heart-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 1px;
+            color: #4a2e1b;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.05); }
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .small-action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold-accent);
+            color: var(--paper-cream);
+            padding: 9px 18px;
+            border-radius: 22px;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+
+        .small-action-btn:hover {
+            background: rgba(212, 175, 55, 0.22);
         }
     </style>
 </head>
@@ -316,7 +415,22 @@
             <div class="photo-counter" id="counter">1 / 10</div>
             <div class="tap-hint">tap or swipe ❤️</div>
             
-            <div class="wax-seal" onclick="backToLetter()" title="رجوع للرسالة">💌</div>
+            <div class="wax-seal" onclick="openLoveHeart()" title="افتح الرسالة">💌</div>
+        </div>
+
+        <!-- شاشة بحبك + MERO جوه قلب أبيض -->
+        <div id="love-heart-section">
+            <div class="white-heart-shape">
+                <div class="heart-content">
+                    <div class="heart-love-word">بحبك</div>
+                    <div class="heart-name">MERO</div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="small-action-btn" onclick="backToGalleryFromHeart()">رجوع للصور 🖼️</button>
+                <button class="small-action-btn" onclick="backToLetter()">رجوع للرسالة 📜</button>
+            </div>
         </div>
 
     </div>
@@ -425,13 +539,27 @@
 
         function openGallery() {
             document.getElementById('letter-section').style.display = 'none';
+            document.getElementById('love-heart-section').style.display = 'none';
+            document.getElementById('gallery-section').style.display = 'block';
+        }
+
+        function openLoveHeart() {
+            document.getElementById('letter-section').style.display = 'none';
+            document.getElementById('gallery-section').style.display = 'none';
+            document.getElementById('love-heart-section').style.display = 'flex';
+        }
+
+        function backToGalleryFromHeart() {
+            document.getElementById('love-heart-section').style.display = 'none';
             document.getElementById('gallery-section').style.display = 'block';
         }
 
         function backToLetter() {
             document.getElementById('gallery-section').style.display = 'none';
+            document.getElementById('love-heart-section').style.display = 'none';
             document.getElementById('letter-section').style.display = 'flex';
         }
     </script>
 </body>
 </html>
+ 
