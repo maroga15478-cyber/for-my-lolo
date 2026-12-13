@@ -321,15 +321,14 @@
 
     </div>
 
-    <!-- أغنية awedak -->
-    <audio id="bg-music" loop>
-        <source src="awedak.mp3" type="audio/mpeg">
-    </audio>
+    <!-- فيديو الأغنية مخفي لتشغيل الصوت في الخلفية -->
+    <video id="bg-music" loop playsinline style="display: none;">
+        <source src="awedak.mp4" type="video/mp4">
+    </video>
 
     <script>
         const SECRET_PASSWORD = "I love lolo";
 
-        // 10 صور جاهزين بالترتيب
         const photos = [
             "photo1.jpg",
             "photo2.jpg",
@@ -407,7 +406,6 @@
             updateCounter();
         }
 
-        // دعم السحب باللمس (Swipe) على الموبايل
         let touchStartX = 0;
         const stackEl = document.getElementById('photo-stack');
         stackEl.addEventListener('touchstart', (e) => {
